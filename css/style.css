@@ -1,0 +1,424 @@
+/* 铸剑工坊 - 可爱风格样式 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 温暖可爱配色 */
+    --primary: #FFB347;
+    --primary-light: #FFD180;
+    --secondary: #87CEEB;
+    --accent: #98D8C8;
+    --bg-main: #FFF8E7;
+    --bg-card: #FFFFFF;
+    --text-main: #5D5D5D;
+    --text-light: #8B8B8B;
+    --danger: #FF6B6B;
+    --success: #7ED957;
+    --fire: #FF6B35;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 20px 0;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+    letter-spacing: 4px;
+}
+
+#game-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 通用按钮样式 */
+.btn {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    font-weight: 600;
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #FFA030;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #6BBBD9;
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-accent:hover {
+    background: #7BC5B5;
+}
+
+/* 卡片样式 */
+.card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 标题样式 */
+.title {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 进度条容器 */
+.progress-container {
+    width: 100%;
+    height: 24px;
+    background: #E0E0E0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary));
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-bar.fire {
+    background: linear-gradient(90deg, #FF9966, var(--fire));
+}
+
+.progress-bar.forge {
+    background: linear-gradient(90deg, #C0C0C0, #808080);
+}
+
+/* 材料选择区域 */
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.material-item {
+    padding: 16px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 3px solid transparent;
+    text-align: center;
+}
+
+.material-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.material-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.material-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+}
+
+.material-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.material-rarity {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 4px;
+}
+
+/* 熔炼炉区域 */
+.forge-area {
+    text-align: center;
+    padding: 20px;
+}
+
+.furnace {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    background: linear-gradient(180deg, #4A4A4A, #2A2A2A);
+    border-radius: 20px 20px 40px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.furnace-fire {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(180deg, #FF6B35, #FF3500, #CC0000);
+    border-radius: 0 0 37px 37px;
+    animation: fireGlow 0.5s ease infinite alternate;
+}
+
+@keyframes fireGlow {
+    from { opacity: 0.8; }
+    to { opacity: 1; }
+}
+
+.furnace-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,150,50,0.6), transparent);
+    animation: glowPulse 0.3s ease infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { transform: translate(-50%, -50%) scale(0.9); }
+    to { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* 温度显示 */
+.temperature-display {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 16px 0;
+}
+
+.temperature-value {
+    font-size: 2rem;
+    color: var(--fire);
+}
+
+/* 交互区域 */
+.action-area {
+    margin: 20px 0;
+}
+
+.strike-btn {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #808080, #505050);
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 8px 0 #303030, 0 12px 20px rgba(0,0,0,0.3);
+    transition: all 0.1s ease;
+}
+
+.strike-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #303030, 0 6px 10px rgba(0,0,0,0.3);
+}
+
+.strike-btn:hover {
+    background: linear-gradient(145deg, #909090, #606060);
+}
+
+/* 剑展示区域 */
+.sword-display {
+    text-align: center;
+    padding: 20px;
+}
+
+.sword-visual {
+    width: 200px;
+    height: 80px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sword-shape {
+    width: 180px;
+    height: 30px;
+    background: linear-gradient(90deg, #C0C0C0, #E0E0E0, #C0C0C0);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.sword-handle {
+    position: absolute;
+    right: -20px;
+    width: 25px;
+    height: 15px;
+    background: #8B4513;
+    border-radius: 2px;
+    top: 8px;
+}
+
+.sword-name {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin: 16px 0;
+    font-weight: 700;
+}
+
+.sword-attr {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.attr-item {
+    background: var(--bg-card);
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-width: 100px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.attr-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.attr-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* 特效样式 */
+.special-effect {
+    display: inline-block;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #9B59B6, #8E44AD);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    animation: effectGlow 1s ease infinite alternate;
+}
+
+@keyframes effectGlow {
+    from { box-shadow: 0 0 5px rgba(155,89,182,0.5); }
+    to { box-shadow: 0 0 15px rgba(155,89,182,0.8); }
+}
+
+/* 动画效果 */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bounce-in {
+    animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    70% { transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.shake {
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* 响应式适配 */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+
+    .materials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .furnace {
+        width: 160px;
+        height: 160px;
+    }
+
+    .sword-name {
+        font-size: 1.4rem;
+    }
+}
